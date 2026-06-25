@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/lib/data";
 
-export const runtime = "edge";
 export const alt = `${profile.name} — Frontend Developer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -18,8 +17,9 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px",
-          background:
-            "radial-gradient(1200px 600px at 80% -10%, #4f2dd6 0%, transparent 60%), #0a0a0b",
+          backgroundColor: "#0a0a0b",
+          backgroundImage:
+            "radial-gradient(1200px 600px at 80% -10%, #4f2dd6 0%, transparent 60%)",
           color: "#fafafa",
           fontFamily: "sans-serif",
         }}
