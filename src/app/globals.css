@@ -162,6 +162,11 @@
 .deck--vertical .deck-panel {
   width: 100%;
   scroll-margin-top: 5rem;
+  /* Contain decorative vh-sized accent glows: on tall phones a `w-[60vh]` blob
+     is wider than the screen, which would widen the mobile layout viewport and
+     push the fixed navbar off-screen. `clip` contains it without making a
+     scroll container or touching the vertical axis. */
+  overflow-x: clip;
 }
 .deck--vertical .deck-panel-inner {
   display: block;
