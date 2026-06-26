@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { HorizontalDeck } from "@/components/deck/HorizontalDeck";
 import { Panel } from "@/components/deck/Panel";
 import { Hero } from "@/components/sections/Hero";
@@ -24,6 +25,7 @@ const deckSections = [
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main id="main">
         <HorizontalDeck sections={deckSections}>

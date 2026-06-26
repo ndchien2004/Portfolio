@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { navLinks, profile } from "@/lib/data";
@@ -20,11 +20,32 @@ export function Navbar() {
     scrollToHash(href);
   };
 
+  // Lock background scroll (and pause Lenis) while the mobile menu is open.
+  useEffect(() => {
+    if (!open) return;
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    lenis?.stop();
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+      lenis?.start();
+    };
+  }, [open]);
+
+  // Close the menu if the viewport grows to desktop while it is open.
+  useEffect(() => {
+    if (!open) return;
+    const mql = window.matchMedia("(min-width: 768px)");
+    const onChange = () => mql.matches && setOpen(false);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, [open]);
+
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-smooth",
+          "fixed inset-x-0 top-0 z-50 mt-[env(safe-area-inset-top)] transition-all duration-500 ease-smooth",
           scrolled ? "py-3" : "py-5"
         )}
       >
@@ -122,7 +143,7 @@ export function Navbar() {
           >
             <div className="absolute inset-0 bg-background/80 backdrop-blur-xl" onClick={() => setOpen(false)} />
             <motion.div
-              className="absolute inset-x-4 top-24 rounded-3xl border border-border bg-card p-6"
+              className="absolute inset-x-4 top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-3xl border border-border bg-card p-6"
               initial={{ y: -16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -16, opacity: 0 }}

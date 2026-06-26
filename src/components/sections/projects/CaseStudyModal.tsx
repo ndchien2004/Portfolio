@@ -70,7 +70,7 @@ export function CaseStudyModal({ project, onClose }: { project: Project; onClose
           <button
             ref={closeRef}
             onClick={onClose}
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:bg-background"
+            className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] flex h-11 w-11 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:bg-background"
             aria-label="Close case study"
           >
             <X className="h-5 w-5" />
@@ -86,7 +86,7 @@ export function CaseStudyModal({ project, onClose }: { project: Project; onClose
           </div>
         </div>
 
-        <div className="max-h-[calc(100vh-13rem)] overflow-y-auto p-6 sm:p-8">
+        <div className="max-h-[calc(100dvh-11rem)] overflow-y-auto p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:max-h-[calc(100dvh-13rem)] sm:p-8">
           {/* Metrics */}
           <div className="grid grid-cols-3 gap-3">
             {project.metrics.map((m) => (
@@ -114,7 +114,7 @@ export function CaseStudyModal({ project, onClose }: { project: Project; onClose
                   </span>
                   {s.label}
                 </h3>
-                <p className="mt-2.5 pl-[2.6rem] text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <p className="mt-2.5 pl-0 text-sm leading-relaxed text-muted-foreground sm:pl-[2.6rem] sm:text-base">
                   {s.body}
                 </p>
               </section>
@@ -128,7 +128,7 @@ export function CaseStudyModal({ project, onClose }: { project: Project; onClose
                 </span>
                 Key Technical Decisions
               </h3>
-              <ul className="mt-3 space-y-2.5 pl-[2.6rem]">
+              <ul className="mt-3 space-y-2.5 pl-0 sm:pl-[2.6rem]">
                 {cs.decisions.map((d) => (
                   <li key={d} className="flex gap-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />

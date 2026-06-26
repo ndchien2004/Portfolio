@@ -170,6 +170,18 @@
 }
 
 @layer utilities {
+  /* Safe-area helpers for notched / gesture-bar phones (viewport-fit=cover). */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .inset-x-safe {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
   .mask-fade-x {
     -webkit-mask-image: linear-gradient(
       to right,

@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border">
-      <div className="container py-12">
+      <div className="container py-12 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1.5rem))]">
         <div className="flex flex-col items-start justify-between gap-10 sm:flex-row">
           <div className="max-w-sm">
             <a

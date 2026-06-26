@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { useIsDeckEnabled, usePrefersReducedMotion } from "@/lib/hooks";
+import { useIsDeckEnabled, useIsTouch, usePrefersReducedMotion } from "@/lib/hooks";
 
 /**
  * Lenis-powered smooth scrolling, mounted once at the app root.
@@ -13,9 +13,12 @@ import { useIsDeckEnabled, usePrefersReducedMotion } from "@/lib/hooks";
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reduceMotion = usePrefersReducedMotion();
   const deckEnabled = useIsDeckEnabled();
+  const isTouch = useIsTouch();
 
   useEffect(() => {
-    if (reduceMotion || deckEnabled) return;
+    // On touch devices Lenis only smooths the (absent) wheel, so its rAF loop is
+    // pure overhead — native momentum scrolling is smoother. Skip it there.
+    if (reduceMotion || deckEnabled || isTouch) return;
 
     const lenis = new Lenis({
       duration: 1.1,
@@ -39,7 +42,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       lenis.destroy();
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
-  }, [reduceMotion, deckEnabled]);
+  }, [reduceMotion, deckEnabled, isTouch]);
 
   return <>{children}</>;
 }

@@ -4,11 +4,15 @@ import { motion } from "framer-motion";
 import { skillCategories } from "@/lib/data";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { Reveal } from "@/components/ui/Reveal";
-import { usePrefersReducedMotion } from "@/lib/hooks";
+import { useIsTouch, usePrefersReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
 function SkillNode({ name, level, index }: { name: string; level: number; index: number }) {
   const reduceMotion = usePrefersReducedMotion();
+  const isTouch = useIsTouch();
+  // Hold the chips still on touch screens — the constant float drains battery
+  // and adds noise where there's no hover to reward it.
+  const still = reduceMotion || isTouch;
   // Size + opacity scale subtly with proficiency, like a constellation.
   const scale = 0.86 + (level / 100) * 0.3;
 
@@ -17,12 +21,12 @@ function SkillNode({ name, level, index }: { name: string; level: number; index:
       className="inline-flex select-none items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors duration-300 hover:border-accent/60 hover:text-foreground"
       style={{ fontSize: `${0.78 + (level / 100) * 0.16}rem` }}
       animate={
-        reduceMotion
+        still
           ? undefined
           : { y: [0, index % 2 === 0 ? -4 : 4, 0] }
       }
       transition={
-        reduceMotion
+        still
           ? undefined
           : { duration: 4 + (index % 4), repeat: Infinity, ease: "easeInOut", delay: index * 0.12 }
       }

@@ -75,6 +75,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "light",
+  // Let content extend under notches/rounded corners so env(safe-area-inset-*) works.
+  viewportFit: "cover",
 };
 
 const jsonLd = {
