@@ -307,6 +307,7 @@ export type Project = {
   role: string;
   featured: boolean;
   accent: string; // tailwind-friendly gradient stops
+  image?: string; // live-site preview screenshot (public path) — shown as the card cover
   summary: string;
   tags: string[];
   metrics: { value: string; label: string }[];
@@ -331,6 +332,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer · Capstone",
     featured: true,
     accent: "from-orange-500 via-amber-500 to-yellow-500",
+    image: "/previews/smartstitch.png",
     summary:
       "A real-time custom-tailoring platform where customers design their own clothing through an interactive 2D configurator, backed by ~100 REST APIs and a generative-AI virtual try-on.",
     tags: ["React", "Spring Boot", "Hibernate/JPA", "MySQL", "Tailwind CSS", "Generative AI", "REST"],
@@ -339,7 +341,10 @@ export const projects: Project[] = [
       { value: "8.6/10", label: "Capstone score" },
       { value: "Real-time", label: "2D configurator" },
     ],
-    links: [{ label: "GitHub", href: "https://github.com/Ndchien2004" }],
+    links: [
+      { label: "Visit site", href: "https://smartstitch.id.vn" },
+      { label: "GitHub", href: "https://github.com/Ndchien2004" },
+    ],
     caseStudy: {
       problem:
         "Custom tailoring is hard to sell online: customers can't picture how a fabric, collar or sleeve combination will actually look, and shops can't manage the explosion of customization options against real inventory and orders.",
@@ -369,6 +374,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     featured: true,
     accent: "from-emerald-500 via-teal-500 to-cyan-500",
+    image: "/previews/freecard.png",
     summary:
       "A Quizlet-style flashcard platform for learning by active recall and spaced repetition — create study sets, drill them in multiple modes, and track progress. Next.js on the front, Spring Boot + PostgreSQL behind it.",
     tags: [
@@ -386,7 +392,10 @@ export const projects: Project[] = [
       { value: "Multi-mode", label: "Study · quiz · match" },
       { value: "Next.js", label: "App Router" },
     ],
-    links: [{ label: "GitHub", href: "https://github.com/Ndchien2004" }],
+    links: [
+      { label: "Visit site", href: "https://freecardvietnam.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Ndchien2004" },
+    ],
     caseStudy: {
       problem:
         "Memorising large amounts of material is hard, and the most effective study tools often sit behind a paywall. Learners need a free, fast way to build flashcard sets and review them with proven techniques like active recall and spaced repetition.",

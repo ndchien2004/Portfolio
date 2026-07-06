@@ -1,16 +1,9 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import { projects, type Project } from "@/lib/data";
+import { projects } from "@/lib/data";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "./projects/ProjectCard";
-import { CaseStudyModal } from "./projects/CaseStudyModal";
 
 export function Projects() {
-  const [active, setActive] = useState<Project | null>(null);
-
   return (
     <div className="relative w-full">
       <div className="pointer-events-none absolute left-0 top-1/3 h-[45vh] w-[45vh] accent-glow" aria-hidden />
@@ -47,16 +40,12 @@ export function Projects() {
           <div className="grid gap-5 sm:grid-cols-2">
             {projects.map((project, i) => (
               <Reveal key={project.slug} delay={i * 0.1}>
-                <ProjectCard project={project} onOpen={() => setActive(project)} />
+                <ProjectCard project={project} />
               </Reveal>
             ))}
           </div>
         </div>
       </div>
-
-      <AnimatePresence>
-        {active && <CaseStudyModal project={active} onClose={() => setActive(null)} />}
-      </AnimatePresence>
     </div>
   );
 }

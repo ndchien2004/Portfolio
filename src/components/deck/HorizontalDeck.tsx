@@ -130,6 +130,14 @@ export function HorizontalDeck({
     };
     (window as unknown as { __deckGoTo?: (i: number) => void }).__deckGoTo = goTo;
 
+    // Honor an initial URL hash on load (e.g. arriving from /work/[slug] via
+    // "/#work") — jump to that panel once ScrollTrigger has measured the track.
+    const initialId = window.location.hash.replace(/^#/, "");
+    let initialHashTimer = 0;
+    if (initialId && idToIndex.has(initialId)) {
+      initialHashTimer = window.setTimeout(() => goTo(idToIndex.get(initialId) ?? 0), 420);
+    }
+
     // Keyboard paging.
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -148,6 +156,7 @@ export function HorizontalDeck({
 
     return () => {
       window.clearTimeout(refreshId);
+      window.clearTimeout(initialHashTimer);
       window.removeEventListener("keydown", onKey);
       delete (window as unknown as { __deckGoToId?: (id: string) => void }).__deckGoToId;
       delete (window as unknown as { __deckGoTo?: (i: number) => void }).__deckGoTo;

@@ -59,7 +59,12 @@ export function scrollToHash(hash: string) {
     return;
   }
   const el = document.getElementById(id) ?? document.querySelector(hash);
-  if (!el) return;
+  if (!el) {
+    // Section isn't on the current page (e.g. a /work/[slug] sub-route) — send
+    // the browser home to it and let the deck pick up the hash on load.
+    if (window.location.pathname !== "/") window.location.href = `/${hash}`;
+    return;
+  }
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
   if (lenis) {
     lenis.scrollTo(el as HTMLElement, { offset: -80 });
