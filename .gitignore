@@ -36,3 +36,13 @@ yarn-error.log*
 # stray personal files (assets live in /public)
 /539851006_1784114435538330_2037660214314544631_n.jpg
 /Final_V2_CHIENND23.pdf
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+!.env.example
